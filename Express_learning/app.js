@@ -1,33 +1,22 @@
-
 const express = require("express");
-
 const app = express();
 
+const auth = ((req , res , next) => {
+    console.log("Checking User...");
+    next();
+});
 
-app.get("/",(req,res) => {
+
+app.get("/" , (req , res) => {
     res.send("Home Page");
 });
-app.get("/about",(req,res) => {
-    res.send("About Page");
+
+app.get("/about" , (req , res) => {
+    res.send("About page");
 });
 
-app.get("/contact" , (req , res) => {
-    res.send("Contact Page");
+app.get("/admin" , auth , (req , res) => {
+    res.send("Admin Page");
 });
 
-app.get("/users/:id" , (req , res) => {
-    
-    console.log(req.params.id);
-    res.send("Done");
-});
-
-app.get("/search" , (req , res) => {
-    console.log(req.query.name);
-    res.send("Done");
-})
-
-
-
-app.listen(3000 , () => {
-    console.log("Server Running");
-});
+app.listen(3000);
